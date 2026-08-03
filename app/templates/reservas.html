@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+
+{% block titulo %}Reservas | HOTEL NOE{% endblock %}
+
+{% block contenido %}
+
+<div class="pagina">
+
+    <div class="titulo-pagina">
+
+        <div>
+
+            <h1>Gestión de Reservas</h1>
+
+            <p>Administra las reservas del hotel.</p>
+
+        </div>
+
+        <button class="btn-nuevo" id="btnNuevaReserva">
+
+            <i class="fa-solid fa-calendar-plus"></i>
+
+            Nueva Reserva
+
+        </button>
+
+    </div>
+
+    <div class="toolbar">
+
+        <div class="buscar">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="buscarReserva"
+                placeholder="Buscar reserva..."
+            >
+
+        </div>
+
+    </div>
+
+    <div class="tabla-contenedor">
+
+        <table class="tabla">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Fecha Entrada</th>
+
+                    <th>Fecha Salida</th>
+
+                    <th>Huésped</th>
+
+                    <th>Habitación</th>
+
+                    <th>Empleado</th>
+
+                    <th>Pago</th>
+
+                    <th>Acciones</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="tablaReservas">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- ========================= MODAL ========================= -->
+
+<div id="modalReserva" class="modal">
+
+    <div class="modal-contenido">
+
+        <div class="modal-header">
+
+            <h2 id="tituloModalReserva">
+
+                Nueva Reserva
+
+            </h2>
+
+            <span class="cerrar-modal">&times;</span>
+
+        </div>
+
+        <form id="formReserva">
+
+            <input
+                type="hidden"
+                id="id_reserva"
+            >
+
+            <div class="grupo-form">
+
+                <label>Fecha Entrada</label>
+
+                <input
+                    type="date"
+                    id="fecha_entrada"
+                    required
+                >
+
+            </div>
+
+            <div class="grupo-form">
+
+                <label>Fecha Salida</label>
+
+                <input
+                    type="date"
+                    id="fecha_salida"
+                    required
+                >
+
+            </div>
+
+            <div class="grupo-form">
+
+                <label>Huésped</label>
+
+                <select id="id_huesped" required>
+
+                    <option value="">Seleccione...</option>
+
+                </select>
+
+            </div>
+
+            <div class="grupo-form">
+
+                <label>Habitación</label>
+
+                <select id="id_habitacion" required>
+
+                    <option value="">Seleccione...</option>
+
+                </select>
+
+            </div>
+
+            <div class="grupo-form">
+
+                <label>Empleado</label>
+
+                <select id="id_empleado" required>
+
+                    <option value="">Seleccione...</option>
+
+                </select>
+
+            </div>
+
+            <div class="grupo-form">
+
+                <label>Pago</label>
+
+                <select id="id_pago" required>
+
+                    <option value="">Seleccione...</option>
+
+                </select>
+
+            </div>
+
+            <button
+                class="btn-guardar"
+                type="submit">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                Guardar
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/reservas.js') }}"></script>
+
+{% endblock %}

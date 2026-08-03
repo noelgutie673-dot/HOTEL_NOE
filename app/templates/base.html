@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block titulo %}HOTEL NOE{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet"
+        href="{{ url_for('static', filename='css/estilos.css') }}">
+
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- ==========================
+            SIDEBAR
+    =========================== -->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="logo-icono">
+                <i class="fa-solid fa-hotel"></i>
+            </div>
+
+            <div>
+
+                <h2>HOTEL NOE</h2>
+
+                <p>Sistema Hotelero</p>
+
+            </div>
+
+        </div>
+
+        <ul class="menu">
+
+            <li>
+                <a href="/">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Dashboard
+                </a>
+            </li>
+
+            <li>
+                <a href="/huespedes">
+                    <i class="fa-solid fa-users"></i>
+                    Huéspedes
+                </a>
+            </li>
+
+            <li>
+                <a href="/habitaciones">
+                    <i class="fa-solid fa-bed"></i>
+                    Habitaciones
+                </a>
+            </li>
+
+            <li>
+                <a href="/empleados">
+                    <i class="fa-solid fa-user-tie"></i>
+                    Empleados
+                </a>
+            </li>
+
+            <li>
+                <a href="/reservas">
+                    <i class="fa-solid fa-calendar-check"></i>
+                    Reservas
+                </a>
+            </li>
+
+            <li>
+                <a href="/pagos">
+                    <i class="fa-solid fa-credit-card"></i>
+                    Pagos
+                </a>
+            </li>
+
+        </ul>
+
+    </aside>
+
+    <!-- ==========================
+            CONTENIDO
+    =========================== -->
+
+    <div class="contenido">
+
+        <header class="header">
+
+            <div>
+
+                <h3>Bienvenido</h3>
+
+                <p>Panel Administrativo Hotel NOE</p>
+
+            </div>
+
+            <div class="usuario">
+
+                <i class="fa-solid fa-bell campana"></i>
+
+                <div class="perfil">
+
+                    <i class="fa-solid fa-circle-user"></i>
+
+                    <span>Administrador</span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <main>
+
+            {% block contenido %}
+
+            {% endblock %}
+
+        </main>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+{% block scripts %}
+
+{% endblock %}
+</body>
+
+</html>

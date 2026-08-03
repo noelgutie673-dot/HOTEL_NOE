@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block titulo %}Empleados | HOTEL NOE{% endblock %}
+
+{% block contenido %}
+
+<div class="pagina">
+
+    <!-- Encabezado -->
+    <div class="titulo-pagina">
+
+        <div>
+
+            <h1>Gestión de Empleados</h1>
+
+            <p>Administra el personal del Hotel NOE.</p>
+
+        </div>
+
+        <button class="btn-nuevo" id="btnNuevoEmpleado">
+
+            <i class="fa-solid fa-user-tie"></i>
+
+            Nuevo Empleado
+
+        </button>
+
+    </div>
+
+    <!-- Barra de herramientas -->
+
+    <div class="toolbar">
+
+        <div class="buscar">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="buscarEmpleado"
+                placeholder="Buscar empleado..."
+            >
+
+        </div>
+
+    </div>
+
+    <!-- Tabla -->
+
+    <div class="tabla-contenedor">
+
+        <table class="tabla">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Nombre</th>
+
+                    <th>Cargo</th>
+
+                    <th>Teléfono</th>
+
+                    <th>Correo</th>
+
+                    <th>Acciones</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="tablaEmpleados">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- =======================================
+                MODAL
+======================================== -->
+
+<div id="modalEmpleado" class="modal">
+
+    <div class="modal-contenido">
+
+        <div class="modal-header">
+
+            <h2 id="tituloModalEmpleado">
+
+                Nuevo Empleado
+
+            </h2>
+
+            <span class="cerrar-modal">&times;</span>
+
+        </div>
+
+        <form id="formEmpleado">
+
+            <input
+                type="hidden"
+                id="id_empleado"
+            >
+
+            <div class="grupo-form">
+
+                <label>Nombre</label>
+
+                <input
+                    type="text"
+                    id="nombre"
+                    required
+                >
+
+            </div>
+
+            <div class="grupo-form">
+
+                <label>Cargo</label>
+
+                <input
+                    type="text"
+                    id="cargo"
+                    required
+                >
+
+            </div>
+
+            <div class="grupo-form">
+
+                <label>Teléfono</label>
+
+                <input
+                    type="text"
+                    id="telefono"
+                >
+
+            </div>
+
+            <div class="grupo-form">
+
+                <label>Correo</label>
+
+                <input
+                    type="email"
+                    id="correo"
+                >
+
+            </div>
+
+            <button
+                class="btn-guardar"
+                type="submit">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                Guardar
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/empleados.js') }}"></script>
+
+{% endblock %}

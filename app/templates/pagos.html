@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block titulo %}Pagos | HOTEL NOE{% endblock %}
+
+{% block contenido %}
+
+<div class="pagina">
+
+    <!-- Encabezado -->
+
+    <div class="titulo-pagina">
+
+        <div>
+
+            <h1>Gestión de Pagos</h1>
+
+            <p>Administra los pagos del hotel.</p>
+
+        </div>
+
+        <button class="btn-nuevo" id="btnNuevoPago">
+
+            <i class="fa-solid fa-credit-card"></i>
+
+            Nuevo Pago
+
+        </button>
+
+    </div>
+
+    <!-- Barra -->
+
+    <div class="toolbar">
+
+        <div class="buscar">
+
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="text"
+                id="buscarPago"
+                placeholder="Buscar pago..."
+            >
+
+        </div>
+
+    </div>
+
+    <!-- Tabla -->
+
+    <div class="tabla-contenedor">
+
+        <table class="tabla">
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Monto</th>
+
+                    <th>Método</th>
+
+                    <th>Fecha</th>
+
+                    <th>Acciones</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="tablaPagos">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- =======================
+        MODAL
+======================= -->
+
+<div id="modalPago" class="modal">
+
+    <div class="modal-contenido">
+
+        <div class="modal-header">
+
+            <h2 id="tituloModalPago">
+
+                Nuevo Pago
+
+            </h2>
+
+            <span class="cerrar-modal">&times;</span>
+
+        </div>
+
+        <form id="formPago">
+
+            <input
+                type="hidden"
+                id="id_pago"
+            >
+
+            <div class="grupo-form">
+
+                <label>Monto</label>
+
+                <input
+                    type="number"
+                    step="0.01"
+                    id="monto"
+                    required
+                >
+
+            </div>
+
+            <div class="grupo-form">
+
+                <label>Método de Pago</label>
+
+                <select id="metodo_pago" required>
+
+                    <option value="">Seleccione...</option>
+
+                    <option value="Efectivo">Efectivo</option>
+
+                    <option value="Tarjeta">Tarjeta</option>
+
+                    <option value="Transferencia">Transferencia</option>
+
+                    <option value="Yape">Yape</option>
+
+                    <option value="Plin">Plin</option>
+
+                </select>
+
+            </div>
+
+            <div class="grupo-form">
+
+                <label>Fecha</label>
+
+                <input
+                    type="date"
+                    id="fecha_pago"
+                    required
+                >
+
+            </div>
+
+            <button
+                class="btn-guardar"
+                type="submit">
+
+                <i class="fa-solid fa-floppy-disk"></i>
+
+                Guardar
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/pagos.js') }}"></script>
+
+{% endblock %}

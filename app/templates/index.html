@@ -1,0 +1,345 @@
+{% extends "base.html" %}
+
+{% block titulo %}Dashboard | HOTEL NOE{% endblock %}
+
+{% block contenido %}
+
+<!-- =================== HERO =================== -->
+
+<section class="hero">
+
+    <div class="hero-texto">
+
+        <span class="bienvenida">
+            <i class="fa-solid fa-hotel"></i>
+            Sistema de Gestión Hotelera
+        </span>
+
+        <h1>HOTEL NOE</h1>
+
+        <p>
+            Administra huéspedes, habitaciones, empleados, reservas y pagos
+            desde un único panel moderno, rápido y seguro.
+        </p>
+
+        <div class="hero-botones">
+
+            <a href="/reservas" class="btn-principal">
+
+                <i class="fa-solid fa-calendar-plus"></i>
+
+                Nueva Reserva
+
+            </a>
+
+            <a href="/huespedes" class="btn-secundario">
+
+                <i class="fa-solid fa-users"></i>
+
+                Ver Huéspedes
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="hero-imagen">
+
+        <i class="fa-solid fa-hotel"></i>
+
+    </div>
+
+</section>
+
+<!-- =================== TARJETAS =================== -->
+
+<section class="cards">
+
+    <div class="card">
+
+        <div class="icono azul">
+
+            <i class="fa-solid fa-users"></i>
+
+        </div>
+
+        <div>
+
+            <h2>120</h2>
+
+            <span>Huéspedes</span>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="icono verde">
+
+            <i class="fa-solid fa-bed"></i>
+
+        </div>
+
+        <div>
+
+            <h2>35</h2>
+
+            <span>Habitaciones</span>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="icono naranja">
+
+            <i class="fa-solid fa-calendar-days"></i>
+
+        </div>
+
+        <div>
+
+            <h2>42</h2>
+
+            <span>Reservas</span>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="icono morado">
+
+            <i class="fa-solid fa-user-tie"></i>
+
+        </div>
+
+        <div>
+
+            <h2>18</h2>
+
+            <span>Empleados</span>
+
+        </div>
+
+    </div>
+
+    <div class="card">
+
+        <div class="icono rojo">
+
+            <i class="fa-solid fa-credit-card"></i>
+
+        </div>
+
+        <div>
+
+            <h2>S/ 25,600</h2>
+
+            <span>Ingresos</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =================== PANEL INFERIOR =================== -->
+
+<div class="dashboard-grid">
+
+    <!-- Últimas Reservas -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <h2>
+
+                <i class="fa-solid fa-calendar-days"></i>
+
+                Últimas Reservas
+
+            </h2>
+
+        </div>
+
+        <table class="tabla-dashboard">
+
+            <thead>
+
+                <tr>
+
+                    <th>Huésped</th>
+
+                    <th>Habitación</th>
+
+                    <th>Entrada</th>
+
+                    <th>Salida</th>
+
+                    <th>Estado</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+
+                    <td>Juan Pérez</td>
+
+                    <td>203</td>
+
+                    <td>05/08/2026</td>
+
+                    <td>08/08/2026</td>
+
+                    <td>
+
+                        <span class="estado activo">
+
+                            Confirmada
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>María López</td>
+
+                    <td>101</td>
+
+                    <td>06/08/2026</td>
+
+                    <td>09/08/2026</td>
+
+                    <td>
+
+                        <span class="estado pendiente">
+
+                            Pendiente
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>Carlos Gómez</td>
+
+                    <td>305</td>
+
+                    <td>10/08/2026</td>
+
+                    <td>13/08/2026</td>
+
+                    <td>
+
+                        <span class="estado activo">
+
+                            Confirmada
+
+                        </span>
+
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+    <!-- Actividad -->
+
+    <section class="panel">
+
+        <div class="panel-header">
+
+            <h2>
+
+                <i class="fa-solid fa-chart-line"></i>
+
+                Resumen del Día
+
+            </h2>
+
+        </div>
+
+        <div class="actividad">
+
+            <div class="actividad-item">
+
+                <i class="fa-solid fa-bed"></i>
+
+                <div>
+
+                    <strong>Habitaciones disponibles</strong>
+
+                    <p>18 habitaciones libres.</p>
+
+                </div>
+
+            </div>
+
+            <div class="actividad-item">
+
+                <i class="fa-solid fa-user-plus"></i>
+
+                <div>
+
+                    <strong>Nuevo huésped</strong>
+
+                    <p>Se registró un nuevo huésped.</p>
+
+                </div>
+
+            </div>
+
+            <div class="actividad-item">
+
+                <i class="fa-solid fa-credit-card"></i>
+
+                <div>
+
+                    <strong>Pagos recibidos</strong>
+
+                    <p>S/ 3,250 durante el día.</p>
+
+                </div>
+
+            </div>
+
+            <div class="actividad-item">
+
+                <i class="fa-solid fa-calendar-check"></i>
+
+                <div>
+
+                    <strong>Reservas confirmadas</strong>
+
+                    <p>12 reservas activas.</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
